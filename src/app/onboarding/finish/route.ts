@@ -8,9 +8,10 @@ export async function GET(req: Request) {
   if (!userId) {
     return NextResponse.redirect(new URL("/sign-in", req.url));
   }
-  const client = await clerkClient()
 
     try {
+        const client = await clerkClient()
+
         // Fetch the fresh user to read their temporary choice
         const user = await client.users.getUser(userId);
 
